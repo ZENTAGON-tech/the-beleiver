@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Believer — Gospel Devotionals</title>
+<meta name="description" content="Daily gospel devotionals, memory verse polls, and a Believer+ membership." />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Inter:wght@400;500;600;700&display=swap');
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    --page-bg: #F1E3C3;
+    --page-bg-soft: #F7ECD3;
+    --paper: #FBF5E4;
+    --paper-soft: #FFFBF0;
+    --ink-navy: #1B1D33;
+    --ink-navy-soft: #262A47;
+    --gold: #A9782E;
+    --gold-light: #C9A24B;
+    --oxblood: #7A2E2E;
+    --oxblood-light: #9B4444;
+    --ink: #2A2118;
+    --cream-text: #EDE6D3;
+    --sage: #56704F;
+    --plum: #5B4166;
+    --plum-light: #7A5B87;
+    font-family: 'Source Serif 4', serif;
+    background:
+      repeating-linear-gradient(180deg, rgba(122,46,46,0.05) 0px, rgba(122,46,46,0.05) 1px, transparent 1px, transparent 34px),
+      radial-gradient(ellipse at 15% 0%, var(--page-bg-soft) 0%, var(--page-bg) 60%, #E9D9AF 100%);
+    color: var(--ink);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .ui { font-family: 'Inter', sans-serif; }
+  .display { font-family: 'Cormorant Garamond', serif; }
+  svg.icon { stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; }
+
+  header.top { padding: 28px 20px 0; }
+  .top-inner { max-width: 960px; margin: 0 auto; text-align: center; position: relative; }
+  .brand { display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .brand h1 { font-size: 2.1rem; font-weight: 600; letter-spacing: 0.02em; margin: 0; color: var(--ink); }
+  .tagline { color: rgba(42,33,24,0.55); font-size: 13px; margin-top: 4px; letter-spacing: 0.03em; }
+
+  .country-picker { display: flex; justify-content: center; margin-top: 16px; }
+  .country-picker label { font-family:'Inter',sans-serif; font-size: 11px; font-weight:600; letter-spacing:0.06em; color: rgba(42,33,24,0.5); text-transform: uppercase; margin-right: 8px; align-self:center; }
+  .country-picker select {
+    font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; color: var(--ink);
+    background: var(--paper-soft); border: 1px solid rgba(122,46,46,0.25); border-radius: 999px;
+    padding: 7px 14px; cursor: pointer; appearance: none; -webkit-appearance: none;
+    box-shadow: 0 4px 10px -4px rgba(42,33,24,0.25);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%237A2E2E' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 10px center; padding-right: 30px;
+  }
+  .country-picker select:focus { outline: 2px solid var(--gold-light); }
+
+  .ribbon-nav { display: flex; gap: 6px; justify-content: center; padding: 0 16px; flex-wrap: wrap; margin-top: 22px; }
+  .ribbon-tab { background: none; border: none; cursor: pointer; padding: 10px 0 0 0; }
+  .ribbon-label {
+    display: block; padding: 10px 18px 14px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600;
+    letter-spacing: 0.04em; color: var(--paper-soft);
+    clip-path: polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%);
+    transition: transform 0.2s ease, filter 0.2s ease; opacity: 0.78;
+    box-shadow: 0 6px 14px -6px rgba(0,0,0,0.35);
+  }
+  .ribbon-label:hover { opacity: 1; transform: translateY(2px); }
+  .ribbon-label.active { opacity: 1; transform: translateY(4px); filter: brightness(1.15); }
+  .r-home { background: var(--oxblood); }
+  .r-devo { background: #6E5A2E; }
+  .r-poll { background: var(--sage); }
+  .r-plus { background: var(--ink-navy); }
+  .r-pray { background: var(--plum); }
+
+  section { padding: 0 20px; }
+  .hero-wrap { max-width: 720px; margin: 40px auto 0; }
+  .devo-wrap { max-width: 960px; margin: 56px auto 0; }
+  .poll-wrap { max-width: 720px; margin: 56px auto 0; }
+  .plus-wrap { max-width: 960px; margin: 56px auto 0 !important; }
+  .pray-wrap { max-width: 720px; margin: 56px auto 0; padding-bottom: 70px; }
+
+  .prayer-form { padding: 22px; margin-bottom: 20px; }
+  .prayer-form input, .prayer-form textarea {
+    width: 100%; font-family: 'Source Serif 4', serif; font-size: 14px; color: var(--ink);
+    background: var(--paper-soft); border: 1px solid rgba(122,46,46,0.18); border-radius: 6px;
+    padding: 10px 12px; box-sizing: border-box;
+  }
+  .prayer-form input:focus, .prayer-form textarea:focus { outline: 2px solid var(--gold-light); }
+  .prayer-form textarea { resize: vertical; min-height: 70px; margin-top: 10px; }
+  .prayer-form .submit-row { display: flex; justify-content: flex-end; margin-top: 12px; }
+
+  .prayer-card { padding: 18px 20px; margin-bottom: 12px; }
+  .prayer-card .p-name { font-weight: 700; font-size: 13.5px; color: var(--oxblood); }
+  .prayer-card .p-new {
+    font-family: 'Inter', sans-serif; font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em;
+    color: var(--paper-soft); background: var(--plum); border-radius: 999px; padding: 2px 8px; margin-left: 8px; vertical-align: middle;
+  }
+  .prayer-card .p-text { font-size: 14.5px; line-height: 1.55; color: rgba(42,33,24,0.85); margin: 8px 0 12px; }
+  .pray-btn {
+    font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 600; border-radius: 999px;
+    padding: 7px 14px; cursor: pointer; border: 1px solid var(--plum); background: none; color: var(--plum);
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .pray-btn:hover { background: rgba(91,65,102,0.08); }
+  .pray-btn.prayed { background: var(--plum); color: var(--paper-soft); cursor: default; }
+
+  .dropcap:first-letter {
+    font-family: 'Cormorant Garamond', serif; font-size: 3.4rem; font-weight: 600; color: var(--gold-light);
+    float: left; line-height: 0.8; padding-right: 10px; padding-top: 6px;
+  }
+
+  .paper-card {
+    background: linear-gradient(180deg, var(--paper-soft), var(--paper)); color: var(--ink);
+    border-radius: 4px; border: 1px solid rgba(122,46,46,0.1); box-shadow: 0 14px 30px -14px rgba(42,33,24,0.35);
+  }
+  .ink-card {
+    background: radial-gradient(ellipse at 20% 0%, var(--ink-navy-soft), var(--ink-navy) 70%); color: var(--cream-text);
+    border-radius: 4px; box-shadow: 0 20px 44px -14px rgba(27,29,51,0.55); padding: 34px 30px;
+  }
+
+  .gold-rule { height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+  .gold-rule-dark { height: 1px; background: linear-gradient(90deg, transparent, var(--gold-light), transparent); opacity: 0.6; }
+
+  .seal {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, var(--oxblood-light), var(--oxblood) 70%);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4), inset 0 -3px 6px rgba(0,0,0,0.3); flex-shrink: 0;
+  }
+  .seal.success { background: radial-gradient(circle at 35% 30%, #82a082, #5c7a5c 70%); }
+
+  .poll-bar-track { background: rgba(0,0,0,0.12); border-radius: 999px; overflow: hidden; height: 10px; }
+  .poll-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--oxblood), var(--gold-light)); transition: width 0.8s cubic-bezier(0.22,1,0.36,1); }
+
+  .plan-card {
+    border: 1px solid rgba(201,162,75,0.2); border-radius: 8px;
+    background: radial-gradient(ellipse at 20% 0%, var(--ink-navy-soft), var(--ink-navy) 75%);
+    color: var(--cream-text); transition: transform 0.25s ease, border-color 0.25s ease;
+    padding: 22px; display: flex; flex-direction: column;
+  }
+  .plan-card:hover { transform: translateY(-4px); border-color: var(--gold-light); }
+  .plan-card.accent { border-color: var(--gold-light); box-shadow: 0 16px 36px -14px rgba(169,120,46,0.4); }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(20,16,8,0.55); backdrop-filter: blur(3px);
+    display: none; align-items: center; justify-content: center; z-index: 50; padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card { width: 100%; max-width: 380px; animation: modalIn 0.25s ease; padding: 26px; }
+  @keyframes modalIn { from { opacity:0; transform: translateY(12px) scale(0.98);} to {opacity:1; transform: translateY(0) scale(1);} }
+
+  .btn-primary { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: #241A08; font-weight: 700; border: none; cursor: pointer; }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+  .btn-ghost-dark { background: none; border: 1px solid rgba(237,230,211,0.25); color: rgba(237,230,211,0.6); font-weight: 600; cursor: default; }
+
+  .verse-choice { border: 1px solid rgba(0,0,0,0.1); cursor: pointer; transition: border-color 0.2s ease, background 0.2s ease; border-radius: 8px; padding: 12px 14px; }
+  .verse-choice:hover:not(.voted-disabled) { border-color: var(--oxblood); }
+  .voted-disabled { cursor: default; }
+  .verse-choice.chosen { background: rgba(122,46,46,0.07); border-color: var(--oxblood); }
+
+  .icon-btn {
+    background: rgba(237,230,211,0.08); border: 1px solid rgba(237,230,211,0.2); border-radius: 999px;
+    width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; cursor: pointer;
+    color: var(--cream-text); transition: background 0.2s ease;
+  }
+  .icon-btn:hover { background: rgba(237,230,211,0.16); }
+  .spin { animation: spin 0.8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .grid-auto { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .grid-plans { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+
+  .section-heading { margin-bottom: 18px; }
+  .section-heading-top { display: flex; align-items: center; gap: 8px; }
+  .section-heading h2 { font-size: 1.6rem; font-weight: 600; margin: 0; color: var(--ink); }
+  .section-heading p { font-size: 13px; color: rgba(42,33,24,0.55); margin-top: 4px; }
+
+  .devo-card { padding: 22px; display: flex; flex-direction: column; border-top: 3px solid var(--oxblood); }
+  .devo-meta { font-size: 11px; color: var(--oxblood); font-weight: 700; letter-spacing: 0.05em; }
+  .devo-title { font-size: 1.4rem; font-weight: 600; margin: 8px 0 8px; }
+  .devo-body { font-size: 14.5px; line-height: 1.6; color: rgba(42,33,24,0.85); flex-grow: 1; }
+  .devo-toggle {
+    margin-top: 14px; background: none; border: none; color: var(--oxblood); font-weight: 600; font-size: 13px;
+    cursor: pointer; display: flex; align-items: center; gap: 4px; padding: 0; align-self: flex-start;
+    font-family: 'Inter', sans-serif;
+  }
+  .devo-toggle svg { transition: transform 0.2s; }
+  .devo-toggle.open svg { transform: rotate(90deg); }
+
+  footer.site-footer { text-align: center; padding: 0 20px 40px; color: rgba(42,33,24,0.4); font-size: 12px; }
+
+  @media (max-width: 640px) { .dropcap:first-letter { font-size: 2.6rem; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <svg class="icon" width="20" height="20" viewBox="0 0 24 24" style="color: var(--oxblood)"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>
+      <h1 class="display">The Believer</h1>
+    </div>
+    <p class="tagline" id="taglineText"></p>
+    <div class="country-picker">
+      <label for="countrySelect" id="countryLabel"></label>
+      <select id="countrySelect"></select>
+    </div>
+  </div>
+  <nav class="ribbon-nav">
+    <button class="ribbon-tab" data-target="home"><span class="ribbon-label r-home active" id="navHome"></span></button>
+    <button class="ribbon-tab" data-target="devo"><span class="ribbon-label r-devo" id="navDevo"></span></button>
+    <button class="ribbon-tab" data-target="poll"><span class="ribbon-label r-poll" id="navPoll"></span></button>
+    <button class="ribbon-tab" data-target="plus"><span class="ribbon-label r-plus" id="navPlus"></span></button>
+    <button class="ribbon-tab" data-target="pray"><span class="ribbon-label r-pray" id="navPray"></span></button>
+  </nav>
+</header>
+
+<section id="home" class="hero-wrap">
+  <div class="ink-card">
+    <div class="ui" style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" style="color: var(--gold-light)"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+        <span id="verseOfDayLabel" style="font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color: var(--gold-light);"></span>
+      </div>
+      <button class="icon-btn" id="shuffleBtn" title="Shuffle" aria-label="Shuffle">
+        <svg class="icon" id="shuffleIcon" width="14" height="14" viewBox="0 0 24 24"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+      </button>
+    </div>
+    <p class="dropcap" id="verseText" style="font-size:1.35rem; line-height:1.55; font-style:italic; color: var(--cream-text);"></p>
+    <div class="gold-rule-dark" style="margin: 18px 0 12px;"></div>
+    <div style="display:flex; justify-content:space-between; align-items:baseline;">
+      <span class="ui" id="verseSource" style="font-size:10.5px; color: rgba(237,230,211,0.4);"></span>
+      <p class="display" id="verseRef" style="font-size:1.2rem; font-weight:600; color: var(--gold-light); margin:0;"></p>
+    </div>
+  </div>
+</section>
+
+<section id="devo" class="devo-wrap">
+  <div class="section-heading">
+    <div class="section-heading-top">
+      <svg class="icon" width="18" height="18" viewBox="0 0 24 24" style="color: var(--oxblood)"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      <h2 class="display" id="devoHeading"></h2>
+    </div>
+  </div>
+  <div class="grid-auto" id="devoGrid"></div>
+</section>
+
+<section id="poll" class="poll-wrap">
+  <div class="section-heading">
+    <div class="section-heading-top">
+      <svg class="icon" width="18" height="18" viewBox="0 0 24 24" style="color: var(--oxblood)"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+      <h2 class="display" id="pollHeading"></h2>
+    </div>
+    <p id="pollSub"></p>
+  </div>
+  <div class="paper-card" style="padding: 24px 22px;">
+    <div id="pollList" style="display:flex; flex-direction:column; gap:12px;"></div>
+    <p class="ui" id="pollFooter" style="font-size:12px; color: rgba(42,33,24,0.5); margin-top:16px;"></p>
+  </div>
+</section>
+
+<section id="plus" class="plus-wrap">
+  <div class="section-heading">
+    <div class="section-heading-top">
+      <svg class="icon" width="18" height="18" viewBox="0 0 24 24" style="color: var(--oxblood)"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7Zm3 15h14"/></svg>
+      <h2 class="display" id="plusHeading"></h2>
+    </div>
+    <p id="plusSub"></p>
+  </div>
+  <div class="grid-plans" id="plansGrid"></div>
+</section>
+
+<section id="pray" class="pray-wrap">
+  <div class="section-heading">
+    <div class="section-heading-top">
+      <svg class="icon" width="18" height="18" viewBox="0 0 24 24" style="color: var(--plum)"><path d="M11 17a1 1 0 0 0 1 1h.5a2.5 2.5 0 0 0 0-5H11m0-7v11m0-11a2 2 0 0 0-2-2 2 2 0 0 0-2 2c0 1.1.9 2 2 2m2-2a2 2 0 0 1 2-2 2 2 0 0 1 2 2c0 1.1-.9 2-2 2m-2 5H9a2 2 0 0 1-2-2v-1a2 2 0 0 1 2-2h1"/></svg>
+      <h2 class="display" id="prayerHeading"></h2>
+    </div>
+    <p id="prayerSub"></p>
+  </div>
+
+  <div class="paper-card prayer-form">
+    <input type="text" id="prayerName" maxlength="40" />
+    <textarea id="prayerText" maxlength="280"></textarea>
+    <div class="submit-row">
+      <button class="ui btn-primary" id="prayerSubmit" style="padding:9px 18px; border-radius:6px; font-size:13px;"></button>
+    </div>
+  </div>
+
+  <div id="prayerWall"></div>
+</section>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal-card paper-card" id="modalCard"></div>
+</div>
+
+<footer class="site-footer ui" id="footerText"></footer>
+
+<script>
+  // ============ i18n data ============
+  const COUNTRIES = [
+    { code:"US", lang:"en", flag:"🇺🇸", name:"United States" },
+    { code:"GB", lang:"en", flag:"🇬🇧", name:"United Kingdom" },
+    { code:"NG", lang:"en", flag:"🇳🇬", name:"Nigeria" },
+    { code:"ES", lang:"es", flag:"🇪🇸", name:"España" },
+    { code:"MX", lang:"es", flag:"🇲🇽", name:"México" },
+    { code:"FR", lang:"fr", flag:"🇫🇷", name:"France" },
+    { code:"BR", lang:"pt", flag:"🇧🇷", name:"Brasil" },
+    { code:"PT", lang:"pt", flag:"🇵🇹", name:"Portugal" },
+    { code:"DE", lang:"de", flag:"🇩🇪", name:"Deutschland" }
+  ];
+
+  const UI = {
+    en: { tagline:"Gospel devotionals, memory verses, and community — one page at a time", navHome:"Home", navDevo:"Devotionals", navPoll:"Memory Verse", navPlus:"Believer+", navPray:"Prayer Wall", verseOfDay:"Verse of the Day", devotionalsHeading:"Latest Devotionals", pollHeading:"This Week's Memory Verse", pollSub:"Vote for the verse our community will memorize together", pollVoted:" · thanks for adding your voice", pollTap:" · tap a verse to cast your vote", votersSuffix:"believers have voted this week", plusHeading:"Believer+ Membership", plusSub:"Support the ministry and unlock the full experience", mostPopular:"MOST POPULAR", modalDemoNote:"This is a demo checkout — a real build would connect to Apple/Google in-app purchase or Stripe billing here. No payment is actually processed.", confirm:"Confirm", processing:"Processing...", welcomePrefix:"You're a", welcomeSuffix:"member", welcomeSub:"Welcome — the full devotional archive and memory verse audio are now unlocked.", continueReading:"Continue reading", currentPlan:"Current plan", included:"Included", yourCurrentPlan:"Your current plan", getPrefix:"Get", readDevotional:"Read devotional", showLess:"Show less", countryLabel:"Country", liveSource:"Live from bible-api.com", offlineSource:"Offline copy · KJV", footerText:"The Believer · Scripture quoted from the King James Version", freeLabel:"Free", prayerHeading:"Prayer Wall", prayerSub:"Share what's on your heart, and pray for others in return", namePlaceholder:"Your name (optional)", requestPlaceholder:"What can we pray for?", submitRequest:"Share request", anonymousLabel:"A Believer", prayButton:"🙏 Pray for this", prayedButton:"🙏 Praying", prayCountSuffix:"praying", newBadge:"New" },
+    es: { tagline:"Devocionales del evangelio, versículos para memorizar y comunidad — una página a la vez", navHome:"Inicio", navDevo:"Devocionales", navPoll:"Versículo", navPlus:"Believer+", navPray:"Muro de Oración", verseOfDay:"Versículo del Día", devotionalsHeading:"Últimos Devocionales", pollHeading:"Versículo para Memorizar esta Semana", pollSub:"Vota por el versículo que nuestra comunidad memorizará juntos", pollVoted:" · gracias por sumar tu voz", pollTap:" · toca un versículo para votar", votersSuffix:"creyentes han votado esta semana", plusHeading:"Membresía Believer+", plusSub:"Apoya el ministerio y desbloquea la experiencia completa", mostPopular:"MÁS POPULAR", modalDemoNote:"Esta es una compra de demostración — una versión real se conectaría aquí con las compras dentro de la app de Apple/Google o con Stripe. No se procesa ningún pago real.", confirm:"Confirmar", processing:"Procesando...", welcomePrefix:"Ya eres miembro", welcomeSuffix:"", welcomeSub:"Bienvenido — el archivo completo de devocionales y el audio de versículos para memorizar ya están desbloqueados.", continueReading:"Seguir leyendo", currentPlan:"Plan actual", included:"Incluido", yourCurrentPlan:"Tu plan actual", getPrefix:"Obtener", readDevotional:"Leer devocional", showLess:"Mostrar menos", countryLabel:"País", liveSource:"En vivo desde bible-api.com", offlineSource:"Copia sin conexión · RVR1909", footerText:"The Believer · Texto bíblico citado de la Reina-Valera 1909", freeLabel:"Gratis", prayerHeading:"Muro de Oración", prayerSub:"Comparte lo que hay en tu corazón, y ora por otros a cambio", namePlaceholder:"Tu nombre (opcional)", requestPlaceholder:"¿Por qué podemos orar?", submitRequest:"Compartir petición", anonymousLabel:"Un Creyente", prayButton:"🙏 Orar por esto", prayedButton:"🙏 Orando", prayCountSuffix:"orando", newBadge:"Nuevo" },
+    fr: { tagline:"Dévotions évangéliques, versets à mémoriser et communauté — une page à la fois", navHome:"Accueil", navDevo:"Dévotions", navPoll:"Verset", navPlus:"Believer+", navPray:"Mur de Prière", verseOfDay:"Verset du Jour", devotionalsHeading:"Dernières Dévotions", pollHeading:"Verset à Mémoriser cette Semaine", pollSub:"Vote pour le verset que notre communauté mémorisera ensemble", pollVoted:" · merci d'avoir voté", pollTap:" · touche un verset pour voter", votersSuffix:"croyants ont voté cette semaine", plusHeading:"Adhésion Believer+", plusSub:"Soutiens le ministère et débloque l'expérience complète", mostPopular:"LE PLUS POPULAIRE", modalDemoNote:"Ceci est un paiement de démonstration — une vraie version se connecterait ici à Apple/Google in-app purchase ou Stripe. Aucun paiement réel n'est traité.", confirm:"Confirmer", processing:"Traitement en cours...", welcomePrefix:"Tu es maintenant membre", welcomeSuffix:"", welcomeSub:"Bienvenue — l'archive complète des dévotions et l'audio des versets à mémoriser sont désormais débloqués.", continueReading:"Continuer la lecture", currentPlan:"Plan actuel", included:"Inclus", yourCurrentPlan:"Ton plan actuel", getPrefix:"Obtenir", readDevotional:"Lire la dévotion", showLess:"Voir moins", countryLabel:"Pays", liveSource:"En direct depuis bible-api.com", offlineSource:"Copie hors ligne · LSG1910", footerText:"The Believer · Texte biblique cité de la Louis Segond 1910", freeLabel:"Gratuit", prayerHeading:"Mur de Prière", prayerSub:"Partage ce qui pèse sur ton cœur, et prie pour les autres en retour", namePlaceholder:"Ton nom (facultatif)", requestPlaceholder:"Pour quoi pouvons-nous prier ?", submitRequest:"Partager la demande", anonymousLabel:"Un Croyant", prayButton:"🙏 Prier pour cela", prayedButton:"🙏 En prière", prayCountSuffix:"en prière", newBadge:"Nouveau" },
+    pt: { tagline:"Devocionais do evangelho, versículos para memorizar e comunidade — uma página de cada vez", navHome:"Início", navDevo:"Devocionais", navPoll:"Versículo", navPlus:"Believer+", navPray:"Mural de Oração", verseOfDay:"Versículo do Dia", devotionalsHeading:"Últimos Devocionais", pollHeading:"Versículo para Memorizar esta Semana", pollSub:"Vote no versículo que nossa comunidade vai memorizar juntos", pollVoted:" · obrigado por votar", pollTap:" · toque em um versículo para votar", votersSuffix:"crentes votaram esta semana", plusHeading:"Assinatura Believer+", plusSub:"Apoie o ministério e desbloqueie a experiência completa", mostPopular:"MAIS POPULAR", modalDemoNote:"Esta é uma compra de demonstração — uma versão real se conectaria aqui à compra no app da Apple/Google ou ao Stripe. Nenhum pagamento real é processado.", confirm:"Confirmar", processing:"Processando...", welcomePrefix:"Você já é membro", welcomeSuffix:"", welcomeSub:"Bem-vindo — o arquivo completo de devocionais e o áudio dos versículos para memorizar já estão desbloqueados.", continueReading:"Continuar lendo", currentPlan:"Plano atual", included:"Incluído", yourCurrentPlan:"Seu plano atual", getPrefix:"Obter", readDevotional:"Ler devocional", showLess:"Mostrar menos", countryLabel:"País", liveSource:"Ao vivo de bible-api.com", offlineSource:"Cópia offline · Almeida", footerText:"The Believer · Texto bíblico citado da versão Almeida", freeLabel:"Grátis", prayerHeading:"Mural de Oração", prayerSub:"Compartilhe o que está em seu coração e ore pelos outros também", namePlaceholder:"Seu nome (opcional)", requestPlaceholder:"Pelo que podemos orar?", submitRequest:"Compartilhar pedido", anonymousLabel:"Um Crente", prayButton:"🙏 Orar por isso", prayedButton:"🙏 Orando", prayCountSuffix:"orando", newBadge:"Novo" },
+    de: { tagline:"Evangeliums-Andachten, Merkverse und Gemeinschaft — eine Seite nach der anderen", navHome:"Start", navDevo:"Andachten", navPoll:"Merkvers", navPlus:"Believer+", navPray:"Gebetswand", verseOfDay:"Vers des Tages", devotionalsHeading:"Neueste Andachten", pollHeading:"Merkvers dieser Woche", pollSub:"Stimme für den Vers ab, den unsere Gemeinschaft gemeinsam auswendig lernt", pollVoted:" · danke für deine Stimme", pollTap:" · tippe auf einen Vers, um abzustimmen", votersSuffix:"Gläubige haben diese Woche abgestimmt", plusHeading:"Believer+ Mitgliedschaft", plusSub:"Unterstütze den Dienst und schalte das volle Erlebnis frei", mostPopular:"AM BELIEBTESTEN", modalDemoNote:"Dies ist ein Demo-Checkout — eine echte Umsetzung würde hier mit Apple/Google In-App-Käufen oder Stripe verbunden sein. Es wird keine echte Zahlung verarbeitet.", confirm:"Bestätigen", processing:"Wird verarbeitet...", welcomePrefix:"Du bist jetzt", welcomeSuffix:"Mitglied", welcomeSub:"Willkommen — das vollständige Andachtsarchiv und die Audio-Merkverse sind jetzt freigeschaltet.", continueReading:"Weiterlesen", currentPlan:"Aktueller Plan", included:"Enthalten", yourCurrentPlan:"Dein aktueller Plan", getPrefix:"Holen:", readDevotional:"Andacht lesen", showLess:"Weniger anzeigen", countryLabel:"Land", liveSource:"Live von bible-api.com", offlineSource:"Offline-Kopie · Luther 1912", footerText:"The Believer · Bibeltext zitiert aus der Lutherbibel 1912", freeLabel:"Kostenlos", prayerHeading:"Gebetswand", prayerSub:"Teile, was dein Herz bewegt, und bete im Gegenzug für andere", namePlaceholder:"Dein Name (optional)", requestPlaceholder:"Wofür dürfen wir beten?", submitRequest:"Anliegen teilen", anonymousLabel:"Ein Gläubiger", prayButton:"🙏 Dafür beten", prayedButton:"🙏 Betet mit", prayCountSuffix:"beten mit", newBadge:"Neu" }
+  };
+
+  const DEVO_I18N = {
+    en: {
+      grace:{date:"July 7",verseRef:"Ephesians 2:8-9",title:"Grace That Meets You Where You Are",excerpt:"Grace was never a reward for finishing well. It's the hand that reaches down before you've taken a single step toward God.",body:"There's a quiet lie that creeps into even sincere hearts: that grace is something we earn once we've cleaned ourselves up enough to deserve it. But the gospel says the opposite. Grace meets us in the mess, not after it. It doesn't wait at the finish line — it walks beside us from the very first step, and often carries us when we can't walk at all. If you've been holding God at arm's length until you feel \"ready,\" consider this your invitation to stop waiting. He isn't asking for your readiness. He's asking for your surrender."},
+      storm:{date:"July 4",verseRef:"Isaiah 41:10",title:"Strength for the Storm",excerpt:"Fear tells you that you're facing the storm alone. The gospel tells you Who is standing in it with you.",body:"Every storm feels like it arrived to prove something — that you're too weak, too small, too far from help. But strength in Scripture was never about the size of the storm; it was always about the size of the One who calms it. Being strong doesn't mean you feel no fear. It means you keep walking with a trembling hand held by a steady one. Today, let this be the truth you stand on: you are not asked to be unshakable. You are asked to be held."},
+      spirit:{date:"June 30",verseRef:"Galatians 5:25",title:"Walking in Step with the Spirit",excerpt:"Faith isn't a single leap. It's thousands of ordinary steps, taken in rhythm with a Spirit who never walks ahead of you.",body:"We tend to picture the Christian life as a mountaintop moment — a dramatic leap of faith caught on film. In reality, it's mostly Tuesday afternoons. It's choosing patience in traffic, honesty in a hard conversation, gentleness when you'd rather snap. Walking in step with the Spirit means matching His pace, not racing ahead in your own strength or lagging behind in your own doubt. Slow down today. Listen for the rhythm. He's already walking — the only question is whether you'll keep in step."},
+      father:{date:"June 26",verseRef:"Luke 15:20",title:"The Father Who Runs",excerpt:"Before the son could finish his apology, the father was already running toward him. Repentance was met halfway by love.",body:"In a culture where a dignified father would have waited to be approached, this one hikes up his robe and runs — undignified, unhurried by pride, propelled only by love for a son he thought he'd lost. That's the picture the gospel keeps giving us: God doesn't wait at the door with arms crossed. He runs the distance first. Whatever you've rehearsed to say to Him — the apology, the excuse, the shame — He's already closing the gap before you get the first word out. Come home. He's already running."},
+      peace:{date:"June 22",verseRef:"Philippians 4:6-7",title:"Peace That Guards Your Mind",excerpt:"Peace isn't the absence of a reason to worry. It's a Person standing guard over your mind while the reasons remain.",body:"Paul didn't write this from a quiet garden — he wrote it from prison. Which means the peace he describes was never contingent on circumstances lining up. It's a peace that \"passes understanding\" precisely because it doesn't make logical sense given the situation. It stands guard, like a sentry, over your heart and mind when anxiety comes knocking. You don't have to resolve every uncertainty before you're allowed to feel steady. Bring the request, leave the outcome, and let the peace that doesn't add up start standing guard anyway."},
+      new:{date:"June 18",verseRef:"2 Corinthians 5:17",title:"Made New",excerpt:"You're not who you were, and you're not merely improved. In Christ, you are a new creation altogether.",body:"We often talk about faith like a renovation — patch this, repaint that, keep the same foundation. But Scripture describes something more radical: not a renovation, a new creation. The old has passed away. That doesn't mean the memory of who you were disappears, but it does mean it no longer gets the final word on who you are. If shame keeps introducing you by your past, it's using an outdated name. You have a new one now."}
+    },
+    es: {
+      grace:{date:"7 de julio",verseRef:"Efesios 2:8-9",title:"La gracia que te encuentra donde estás",excerpt:"La gracia nunca fue una recompensa por terminar bien. Es la mano que se extiende antes de que des un solo paso hacia Dios.",body:"Existe una mentira silenciosa que se cuela incluso en los corazones sinceros: que la gracia se gana una vez que nos hemos arreglado lo suficiente para merecerla. Pero el evangelio dice lo contrario. La gracia nos encuentra en medio del desorden, no después de él. No espera en la meta: camina a nuestro lado desde el primer paso, y muchas veces nos carga cuando no podemos caminar. Si has mantenido a Dios a distancia hasta sentirte \"listo\", esta es tu invitación a dejar de esperar. Él no pide tu preparación. Pide tu rendición."},
+      storm:{date:"4 de julio",verseRef:"Isaías 41:10",title:"Fuerza para la tormenta",excerpt:"El miedo te dice que enfrentas la tormenta sola. El evangelio te dice quién está de pie contigo en medio de ella.",body:"Cada tormenta parece llegar para demostrar algo: que eres demasiado débil, demasiado pequeño, demasiado lejos de la ayuda. Pero la fuerza en las Escrituras nunca dependió del tamaño de la tormenta; siempre dependió del tamaño de Aquel que la calma. Ser fuerte no significa no sentir miedo. Significa seguir caminando con una mano temblorosa sostenida por una mano firme. Hoy, que esta sea la verdad sobre la que te apoyas: no se te pide ser inquebrantable. Se te pide dejarte sostener."},
+      spirit:{date:"30 de junio",verseRef:"Gálatas 5:25",title:"Caminando al paso del Espíritu",excerpt:"La fe no es un solo salto. Son miles de pasos ordinarios, dados al ritmo de un Espíritu que nunca camina delante de ti.",body:"Solemos imaginar la vida cristiana como un momento en la cima de una montaña, un dramático salto de fe. En realidad, es mayormente martes por la tarde. Es elegir la paciencia en el tráfico, la honestidad en una conversación difícil, la mansedumbre cuando preferirías responder mal. Caminar al paso del Espíritu significa igualar su ritmo, no adelantarte con tus propias fuerzas ni quedarte atrás en tu propia duda. Hoy, disminuye la velocidad. Escucha el ritmo. Él ya está caminando; la única pregunta es si tú lo seguirás."},
+      father:{date:"26 de junio",verseRef:"Lucas 15:20",title:"El Padre que corre",excerpt:"Antes de que el hijo terminara su disculpa, el padre ya corría hacia él. El arrepentimiento fue recibido a mitad de camino por el amor.",body:"En una cultura donde un padre digno habría esperado a ser abordado, este se recoge el manto y corre, sin dignidad, sin orgullo, movido solo por el amor a un hijo que creía perdido. Esa es la imagen que el evangelio sigue mostrándonos: Dios no espera en la puerta con los brazos cruzados. Él recorre primero la distancia. Sea cual sea la disculpa que has ensayado decirle, Él ya está acortando la distancia antes de que digas la primera palabra. Vuelve a casa. Él ya está corriendo."},
+      peace:{date:"22 de junio",verseRef:"Filipenses 4:6-7",title:"Paz que guarda tu mente",excerpt:"La paz no es la ausencia de motivos para preocuparse. Es una Persona custodiando tu mente mientras esos motivos permanecen.",body:"Pablo no escribió esto desde un jardín tranquilo, lo escribió desde la cárcel. Lo cual significa que la paz que describe nunca dependió de que las circunstancias se acomodaran. Es una paz que \"sobrepasa todo entendimiento\" precisamente porque no tiene lógica dada la situación. Vigila, como un centinela, tu corazón y tu mente cuando llega la ansiedad. No tienes que resolver cada incertidumbre antes de que se te permita sentirte firme. Trae la petición, deja el resultado, y deja que esa paz que no cuadra empiece a montar guardia de todos modos."},
+      new:{date:"18 de junio",verseRef:"2 Corintios 5:17",title:"Hecho nuevo",excerpt:"Ya no eres quien eras, y no eres simplemente mejor. En Cristo, eres una nueva creación por completo.",body:"A menudo hablamos de la fe como una renovación: parchar aquí, repintar allá, conservando los mismos cimientos. Pero las Escrituras describen algo más radical: no una renovación, una nueva creación. Lo viejo pasó. Eso no significa que el recuerdo de quién eras desaparezca, pero sí significa que ya no tiene la última palabra sobre quién eres. Si la vergüenza sigue presentándote por tu pasado, está usando un nombre que ya caducó. Ahora tienes uno nuevo."}
+    },
+    fr: {
+      grace:{date:"7 juillet",verseRef:"Éphésiens 2:8-9",title:"Une grâce qui te rejoint là où tu es",excerpt:"La grâce n'a jamais été une récompense pour avoir bien fini. C'est la main qui se tend avant même que tu fasses un pas vers Dieu.",body:"Un mensonge discret s'infiltre même dans les cœurs sincères : que la grâce se mérite une fois qu'on s'est suffisamment nettoyé pour la mériter. Mais l'Évangile dit le contraire. La grâce nous rejoint dans le désordre, pas après. Elle n'attend pas à la ligne d'arrivée, elle marche à nos côtés dès le premier pas, et souvent elle nous porte quand nous ne pouvons plus marcher. Si tu as tenu Dieu à distance jusqu'à te sentir \"prêt\", voici ton invitation à cesser d'attendre. Il ne demande pas ta préparation. Il demande ta reddition."},
+      storm:{date:"4 juillet",verseRef:"Ésaïe 41:10",title:"Une force pour la tempête",excerpt:"La peur te dit que tu affrontes la tempête seul. L'Évangile te dit qui se tient avec toi en son sein.",body:"Chaque tempête semble arriver pour prouver quelque chose : que tu es trop faible, trop petit, trop loin du secours. Mais la force dans les Écritures n'a jamais dépendu de la taille de la tempête ; elle a toujours dépendu de la grandeur de Celui qui l'apaise. Être fort ne signifie pas ne ressentir aucune peur. Cela signifie continuer à marcher, une main tremblante tenue par une main ferme. Aujourd'hui, tiens-toi à cette vérité : on ne te demande pas d'être inébranlable. On te demande de te laisser porter."},
+      spirit:{date:"30 juin",verseRef:"Galates 5:25",title:"Marcher au rythme de l'Esprit",excerpt:"La foi n'est pas un seul bond. Ce sont des milliers de pas ordinaires, faits au rythme d'un Esprit qui ne marche jamais devant toi.",body:"On imagine souvent la vie chrétienne comme un moment au sommet d'une montagne, un saut de foi spectaculaire. En réalité, ce sont surtout des mardis après-midi ordinaires. C'est choisir la patience dans les embouteillages, l'honnêteté dans une conversation difficile, la douceur quand on préférerait s'emporter. Marcher au rythme de l'Esprit, c'est adapter son pas au sien, ni le devancer par ses propres forces, ni traîner dans ses propres doutes. Ralentis aujourd'hui. Écoute le rythme. Il marche déjà ; la seule question est de savoir si tu le suivras."},
+      father:{date:"26 juin",verseRef:"Luc 15:20",title:"Le Père qui court",excerpt:"Avant que le fils n'ait fini de s'excuser, le père courait déjà vers lui. La repentance a été accueillie à mi-chemin par l'amour.",body:"Dans une culture où un père digne aurait attendu qu'on vienne à lui, celui-ci retrousse sa robe et court, sans dignité, sans fierté, poussé seulement par l'amour pour un fils qu'il croyait perdu. C'est l'image que l'Évangile ne cesse de nous montrer : Dieu n'attend pas à la porte, les bras croisés. Il parcourt le premier la distance. Quelle que soit l'excuse que tu as préparée, Il réduit déjà l'écart avant même ton premier mot. Rentre à la maison. Il court déjà."},
+      peace:{date:"22 juin",verseRef:"Philippiens 4:6-7",title:"Une paix qui garde ton esprit",excerpt:"La paix n'est pas l'absence de raisons de s'inquiéter. C'est une Personne qui monte la garde sur ton esprit pendant que ces raisons demeurent.",body:"Paul n'a pas écrit cela depuis un jardin paisible, mais depuis une prison. Ce qui signifie que la paix qu'il décrit n'a jamais dépendu de circonstances favorables. C'est une paix qui \"surpasse toute intelligence\" précisément parce qu'elle ne correspond pas à la logique de la situation. Elle monte la garde, comme une sentinelle, sur ton cœur et ton esprit quand l'anxiété frappe à la porte. Tu n'as pas besoin de résoudre chaque incertitude avant d'avoir le droit de te sentir stable. Apporte la demande, laisse le résultat, et laisse cette paix illogique monter la garde quand même."},
+      new:{date:"18 juin",verseRef:"2 Corinthiens 5:17",title:"Fait nouveau",excerpt:"Tu n'es plus qui tu étais, et tu n'es pas simplement amélioré. En Christ, tu es une création entièrement nouvelle.",body:"On parle souvent de la foi comme d'une rénovation : rafistoler ici, repeindre là, en gardant les mêmes fondations. Mais l'Écriture décrit quelque chose de plus radical : non pas une rénovation, mais une nouvelle création. L'ancien est passé. Cela ne signifie pas que le souvenir de qui tu étais disparaît, mais que ce souvenir n'a plus le dernier mot sur qui tu es. Si la honte continue de te présenter par ton passé, elle utilise un nom périmé. Tu en as un nouveau maintenant."}
+    },
+    pt: {
+      grace:{date:"7 de julho",verseRef:"Efésios 2:8-9",title:"Graça que te encontra onde estás",excerpt:"A graça nunca foi uma recompensa por terminar bem. É a mão que se estende antes mesmo de dares um passo em direção a Deus.",body:"Existe uma mentira silenciosa que se infiltra até nos corações sinceros: que a graça é algo que se conquista depois de nos arrumarmos o suficiente para merecê-la. Mas o evangelho diz o contrário. A graça nos encontra na bagunça, não depois dela. Ela não espera na linha de chegada — caminha ao nosso lado desde o primeiro passo, e muitas vezes nos carrega quando não conseguimos andar. Se você tem mantido Deus à distância até se sentir \"pronto\", este é o seu convite para parar de esperar. Ele não está pedindo sua prontidão. Está pedindo sua entrega."},
+      storm:{date:"4 de julho",verseRef:"Isaías 41:10",title:"Força para a tempestade",excerpt:"O medo diz que você enfrenta a tempestade sozinho. O evangelho diz quem está de pé com você no meio dela.",body:"Toda tempestade parece chegar para provar algo: que você é fraco demais, pequeno demais, longe demais do socorro. Mas a força nas Escrituras nunca dependeu do tamanho da tempestade; sempre dependeu do tamanho Daquele que a acalma. Ser forte não significa não sentir medo. Significa continuar andando com uma mão trêmula segurada por uma mão firme. Hoje, apoie-se nesta verdade: não se pede que você seja inabalável. Pede-se que você se deixe segurar."},
+      spirit:{date:"30 de junho",verseRef:"Gálatas 5:25",title:"Andando no ritmo do Espírito",excerpt:"Fé não é um único salto. São milhares de passos comuns, dados no ritmo de um Espírito que nunca caminha à frente de você.",body:"Costumamos imaginar a vida cristã como um momento no topo da montanha, um salto de fé dramático. Na realidade, é principalmente terça-feira à tarde. É escolher paciência no trânsito, honestidade numa conversa difícil, mansidão quando você preferia reagir mal. Andar no ritmo do Espírito significa acompanhar o passo dEle, sem correr à frente em suas próprias forças nem ficar para trás em sua própria dúvida. Desacelere hoje. Escute o ritmo. Ele já está andando — a única pergunta é se você vai acompanhar."},
+      father:{date:"26 de junho",verseRef:"Lucas 15:20",title:"O Pai que corre",excerpt:"Antes que o filho terminasse seu pedido de desculpas, o pai já corria em sua direção. O arrependimento foi recebido no meio do caminho pelo amor.",body:"Numa cultura em que um pai digno teria esperado ser procurado, este ergue as vestes e corre — sem dignidade, sem orgulho, movido apenas pelo amor a um filho que julgava perdido. Essa é a imagem que o evangelho continua nos mostrando: Deus não espera à porta de braços cruzados. Ele percorre primeiro a distância. Seja qual for o pedido de desculpas que você ensaiou, Ele já está encurtando a distância antes que você diga a primeira palavra. Volte para casa. Ele já está correndo."},
+      peace:{date:"22 de junho",verseRef:"Filipenses 4:6-7",title:"Paz que guarda a sua mente",excerpt:"Paz não é a ausência de motivos para se preocupar. É uma Pessoa montando guarda sobre a sua mente enquanto esses motivos permanecem.",body:"Paulo não escreveu isso de um jardim tranquilo — escreveu da prisão. O que significa que a paz que ele descreve nunca dependeu de as circunstâncias se ajeitarem. É uma paz que \"excede todo entendimento\" justamente porque não faz sentido lógico diante da situação. Ela monta guarda, como uma sentinela, sobre o seu coração e a sua mente quando a ansiedade bate à porta. Você não precisa resolver toda incerteza antes de ter permissão para se sentir firme. Traga o pedido, deixe o resultado, e deixe essa paz que não fecha as contas montar guarda mesmo assim."},
+      new:{date:"18 de junho",verseRef:"2 Coríntios 5:17",title:"Feito novo",excerpt:"Você não é quem era, e não é apenas uma versão melhorada. Em Cristo, você é uma criação inteiramente nova.",body:"Costumamos falar da fé como uma reforma: remendar aqui, repintar ali, mantendo a mesma fundação. Mas as Escrituras descrevem algo mais radical: não uma reforma, uma nova criação. O velho já passou. Isso não significa que a lembrança de quem você era desapareça, mas significa que ela não tem mais a palavra final sobre quem você é. Se a vergonha continua te apresentando pelo seu passado, ela está usando um nome vencido. Agora você tem um novo."}
+    },
+    de: {
+      grace:{date:"7. Juli",verseRef:"Epheser 2:8-9",title:"Gnade, die dich dort abholt, wo du bist",excerpt:"Gnade war nie eine Belohnung dafür, gut ans Ziel gekommen zu sein. Sie ist die Hand, die sich ausstreckt, bevor du auch nur einen Schritt zu Gott hin gemacht hast.",body:"In vielen aufrichtigen Herzen schleicht sich eine leise Lüge ein: dass man sich Gnade erst verdient, wenn man sich genug aufgeräumt hat. Doch das Evangelium sagt das Gegenteil. Gnade begegnet uns mitten im Chaos, nicht erst danach. Sie wartet nicht am Ziel — sie geht vom ersten Schritt an neben uns her und trägt uns oft, wenn wir gar nicht mehr laufen können. Wenn du Gott auf Abstand gehalten hast, bis du dich \"bereit\" fühlst, dann ist das deine Einladung, aufzuhören zu warten. Er verlangt nicht deine Bereitschaft. Er verlangt deine Hingabe."},
+      storm:{date:"4. Juli",verseRef:"Jesaja 41:10",title:"Kraft für den Sturm",excerpt:"Die Angst sagt dir, du stehst dem Sturm allein gegenüber. Das Evangelium sagt dir, wer mitten darin bei dir steht.",body:"Jeder Sturm scheint zu kommen, um etwas zu beweisen: dass du zu schwach bist, zu klein, zu weit weg von Hilfe. Doch Kraft in der Schrift hing nie von der Größe des Sturms ab — sie hing immer von der Größe dessen ab, der ihn stillt. Stark zu sein bedeutet nicht, keine Angst zu spüren. Es bedeutet, weiterzugehen, mit einer zitternden Hand, die von einer festen Hand gehalten wird. Halte dich heute an dieser Wahrheit fest: Du sollst nicht unerschütterlich sein. Du sollst dich halten lassen."},
+      spirit:{date:"30. Juni",verseRef:"Galater 5:25",title:"Im Schritt mit dem Geist gehen",excerpt:"Glaube ist kein einzelner Sprung. Es sind tausende gewöhnliche Schritte, im Rhythmus eines Geistes, der nie vor dir hergeht.",body:"Wir stellen uns das christliche Leben oft als einen Gipfelmoment vor, einen dramatischen Glaubenssprung. In Wirklichkeit sind es meistens ganz normale Dienstagnachmittage. Geduld im Stau, Ehrlichkeit in einem schwierigen Gespräch, Sanftmut, wenn man lieber schroff reagieren würde. Im Schritt mit dem Geist zu gehen bedeutet, sein Tempo zu übernehmen — weder aus eigener Kraft voranzueilen noch im eigenen Zweifel zurückzubleiben. Werde heute langsamer. Höre auf den Rhythmus. Er geht schon — die einzige Frage ist, ob du mithältst."},
+      father:{date:"26. Juni",verseRef:"Lukas 15:20",title:"Der Vater, der rennt",excerpt:"Bevor der Sohn seine Entschuldigung beenden konnte, rannte der Vater ihm schon entgegen. Die Reue wurde auf halbem Weg von der Liebe empfangen.",body:"In einer Kultur, in der ein würdevoller Vater gewartet hätte, bis man auf ihn zukommt, rafft dieser sein Gewand und rennt los — ohne Würde, ohne Stolz, allein getrieben von der Liebe zu einem Sohn, den er verloren glaubte. Das ist das Bild, das uns das Evangelium immer wieder zeigt: Gott wartet nicht mit verschränkten Armen an der Tür. Er legt die Strecke zuerst zurück. Welche Entschuldigung du dir auch zurechtgelegt hast — Er verkürzt den Abstand schon, bevor du das erste Wort sagst. Komm nach Hause. Er rennt bereits."},
+      peace:{date:"22. Juni",verseRef:"Philipper 4:6-7",title:"Frieden, der deinen Verstand bewahrt",excerpt:"Frieden bedeutet nicht, keine Gründe zur Sorge zu haben. Es ist eine Person, die deinen Verstand bewacht, während diese Gründe bestehen bleiben.",body:"Paulus schrieb dies nicht aus einem ruhigen Garten, sondern aus einem Gefängnis. Das bedeutet, der Frieden, den er beschreibt, hing nie davon ab, dass sich die Umstände fügten. Es ist ein Frieden, der \"höher ist als alle Vernunft\", gerade weil er angesichts der Lage keinen logischen Sinn ergibt. Er bewacht wie eine Wache dein Herz und deinen Verstand, wenn die Angst anklopft. Du musst nicht jede Unsicherheit klären, bevor du dich stabil fühlen darfst. Bring die Bitte, überlasse das Ergebnis, und lass diesen unlogischen Frieden trotzdem Wache halten."},
+      new:{date:"18. Juni",verseRef:"2 Korinther 5:17",title:"Neu gemacht",excerpt:"Du bist nicht mehr, wer du warst, und du bist nicht nur verbessert. In Christus bist du eine völlig neue Schöpfung.",body:"Wir sprechen oft vom Glauben wie von einer Renovierung: hier flicken, dort neu streichen, das gleiche Fundament behalten. Doch die Schrift beschreibt etwas Radikaleres: keine Renovierung, sondern eine neue Schöpfung. Das Alte ist vergangen. Das heißt nicht, dass die Erinnerung an das, was du warst, verschwindet — aber sie hat nicht mehr das letzte Wort darüber, wer du bist. Wenn die Scham dich weiterhin mit deiner Vergangenheit vorstellt, benutzt sie einen veralteten Namen. Du trägst jetzt einen neuen."}
+    }
+  };
+  const DEVO_ORDER = ["grace","storm","spirit","father","peace","new"];
+  const DEVO_ACCENT = { grace:"var(--oxblood)", storm:"var(--ink-navy)", spirit:"var(--sage)", father:"var(--gold)", peace:"var(--oxblood)", new:"var(--ink-navy)" };
+
+  const POLL_TEXT_I18N = {
+    en: { phil:{ref:"Philippians 4:13",text:"I can do all things through Christ which strengtheneth me."}, josh:{ref:"Joshua 1:9",text:"Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest."}, rom:{ref:"Romans 8:28",text:"And we know that all things work together for good to them that love God, to them who are the called according to his purpose."}, psa:{ref:"Psalm 23:1",text:"The LORD is my shepherd; I shall not want."} },
+    es: { phil:{ref:"Filipenses 4:13",text:"Todo lo puedo en Cristo que me fortalece."}, josh:{ref:"Josué 1:9",text:"Mira que te mando que te esfuerces y seas valiente; no temas ni desmayes, porque Jehová tu Dios estará contigo en dondequiera que vayas."}, rom:{ref:"Romanos 8:28",text:"Y sabemos que a los que aman a Dios, todas las cosas les ayudan a bien, esto es, a los que conforme a su propósito son llamados."}, psa:{ref:"Salmo 23:1",text:"Jehová es mi pastor; nada me faltará."} },
+    fr: { phil:{ref:"Philippiens 4:13",text:"Je puis tout par celui qui me fortifie."}, josh:{ref:"Josué 1:9",text:"Ne t'ai-je pas donné cet ordre : Fortifie-toi et prends courage ? Ne t'effraie point et ne t'épouvante point, car l'Éternel, ton Dieu, est avec toi dans tout ce que tu entreprendras."}, rom:{ref:"Romains 8:28",text:"Nous savons, du reste, que toutes choses concourent au bien de ceux qui aiment Dieu, de ceux qui sont appelés selon son dessein."}, psa:{ref:"Psaume 23:1",text:"L'Éternel est mon berger : je ne manquerai de rien."} },
+    pt: { phil:{ref:"Filipenses 4:13",text:"Posso todas as coisas em Cristo que me fortalece."}, josh:{ref:"Josué 1:9",text:"Não to mandei eu? Esforça-te, e tem bom ânimo; não temas, nem te espantes; porque o Senhor teu Deus é contigo, por onde quer que andares."}, rom:{ref:"Romanos 8:28",text:"E sabemos que todas as coisas contribuem juntamente para o bem daqueles que amam a Deus, daqueles que são chamados segundo o seu propósito."}, psa:{ref:"Salmos 23:1",text:"O Senhor é o meu pastor; nada me faltará."} },
+    de: { phil:{ref:"Philipper 4:13",text:"Ich vermag alles durch den, der mich mächtig macht, Christus."}, josh:{ref:"Josua 1:9",text:"Habe ich dir nicht geboten, dass du getrost und unverzagt seist? Lass dir nicht grauen und entsetze dich nicht; denn der HERR, dein Gott, ist mit dir in allem, was du tun wirst."}, rom:{ref:"Römer 8:28",text:"Wir wissen aber, dass denen, die Gott lieben, alle Dinge zum Besten dienen, denen, die nach dem Vorsatz berufen sind."}, psa:{ref:"Psalm 23:1",text:"Der HERR ist mein Hirte, mir wird nichts mangeln."} }
+  };
+
+  const JOHN_316 = {
+    en:{ref:"John 3:16",text:"For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life."},
+    es:{ref:"Juan 3:16",text:"Porque de tal manera amó Dios al mundo, que ha dado a su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna."},
+    fr:{ref:"Jean 3:16",text:"Car Dieu a tant aimé le monde qu'il a donné son Fils unique, afin que quiconque croit en lui ne périsse point, mais qu'il ait la vie éternelle."},
+    pt:{ref:"João 3:16",text:"Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna."},
+    de:{ref:"Johannes 3:16",text:"Also hat Gott die Welt geliebt, dass er seinen eingeborenen Sohn gab, damit alle, die an ihn glauben, nicht verloren werden, sondern das ewige Leben haben."}
+  };
+
+  // Local (non-English) daily-verse rotation: John 3:16 + the four poll verses
+  function localDailyList(lang) {
+    const p = POLL_TEXT_I18N[lang];
+    return [JOHN_316[lang], p.phil, p.josh, p.rom, p.psa];
+  }
+
+  const DAILY_VERSE_REFS_EN = [
+    "john 3:16","psalm 46:1","romans 8:28","philippians 4:6-7","isaiah 40:31",
+    "proverbs 3:5-6","psalm 23:1-3","matthew 11:28-30","2 corinthians 5:17",
+    "joshua 1:9","psalm 27:1","1 john 4:19","romans 12:2","galatians 5:22-23"
+  ];
+
+  const PLAN_META = [
+    { id:"seeker", price:null, period:"", accent:false },
+    { id:"monthly", price:"$4.99", period:"/mo", accent:true },
+    { id:"annual", price:"$39.99", period:"/yr", accent:false }
+  ];
+
+  const PLAN_I18N = {
+    en: { seeker:{name:"Seeker", tagline:"Start your walk", features:["Daily verse","1 devotional a week","Vote in weekly polls"]},
+          monthly:{name:"Believer+", tagline:"Grow deeper, weekly", features:["Full devotional archive","Ad-free reading","Memory verse audio readings","Double poll voting weight"]},
+          annual:{name:"Believer+ Annual", tagline:"Save 33% — best value", features:["Everything in Believer+","Exclusive Bible study guides","Early access to new series","Support the ministry directly"]} },
+    es: { seeker:{name:"Buscador", tagline:"Comienza tu camino", features:["Versículo diario","1 devocional por semana","Vota en las encuestas semanales"]},
+          monthly:{name:"Believer+", tagline:"Profundiza cada semana", features:["Archivo completo de devocionales","Lectura sin anuncios","Audio de versículos para memorizar","Doble peso de voto en las encuestas"]},
+          annual:{name:"Believer+ Anual", tagline:"Ahorra 33% — la mejor opción", features:["Todo lo de Believer+","Guías de estudio bíblico exclusivas","Acceso anticipado a nuevas series","Apoya directamente al ministerio"]} },
+    fr: { seeker:{name:"Chercheur", tagline:"Commence ta marche", features:["Verset quotidien","1 dévotion par semaine","Vote dans les sondages hebdomadaires"]},
+          monthly:{name:"Believer+", tagline:"Approfondis chaque semaine", features:["Archive complète des dévotions","Lecture sans publicité","Audio des versets à mémoriser","Double poids de vote dans les sondages"]},
+          annual:{name:"Believer+ Annuel", tagline:"Économise 33 % — meilleure offre", features:["Tout ce qui est dans Believer+","Guides d'étude biblique exclusifs","Accès anticipé aux nouvelles séries","Soutiens directement le ministère"]} },
+    pt: { seeker:{name:"Buscador", tagline:"Comece sua caminhada", features:["Versículo diário","1 devocional por semana","Vote nas enquetes semanais"]},
+          monthly:{name:"Believer+", tagline:"Aprofunde-se semanalmente", features:["Arquivo completo de devocionais","Leitura sem anúncios","Áudio dos versículos para memorizar","Peso duplo de voto nas enquetes"]},
+          annual:{name:"Believer+ Anual", tagline:"Economize 33% — melhor valor", features:["Tudo do Believer+","Guias exclusivos de estudo bíblico","Acesso antecipado a novas séries","Apoie diretamente o ministério"]} },
+    de: { seeker:{name:"Suchender", tagline:"Beginne deinen Weg", features:["Täglicher Vers","1 Andacht pro Woche","Abstimmen bei wöchentlichen Umfragen"]},
+          monthly:{name:"Believer+", tagline:"Wöchentlich tiefer wachsen", features:["Vollständiges Andachtsarchiv","Werbefreies Lesen","Audio-Merkverse","Doppeltes Stimmgewicht bei Umfragen"]},
+          annual:{name:"Believer+ Jährlich", tagline:"33% sparen — bestes Angebot", features:["Alles aus Believer+","Exklusive Bibelstudienführer","Früher Zugang zu neuen Serien","Unterstütze den Dienst direkt"]} }
+  };
+
+  const PRAYER_SEED_ORDER = ["healing","family","guidance","strength"];
+  const PRAYER_SEED_COUNTS = { healing:34, family:21, guidance:15, strength:9 };
+  const PRAYER_SEED_I18N = {
+    en: { healing:{name:"Grace M.", text:"Please pray for my mother's recovery after surgery this week. Trusting God for full healing."},
+          family:{name:"David O.", text:"My family has been going through a hard season. Praying for peace and unity in our home."},
+          guidance:{name:"A Believer", text:"Facing a big decision about my career. Asking God for clear direction and wisdom."},
+          strength:{name:"Sarah K.", text:"Struggling with anxiety lately. Please pray for God's peace to guard my heart and mind."} },
+    es: { healing:{name:"Gracia M.", text:"Por favor oren por la recuperación de mi madre después de su cirugía esta semana. Confiando en Dios para una sanidad completa."},
+          family:{name:"David O.", text:"Mi familia ha pasado por una temporada difícil. Orando por paz y unidad en nuestro hogar."},
+          guidance:{name:"Un Creyente", text:"Enfrentando una decisión importante sobre mi carrera. Pidiendo a Dios dirección clara y sabiduría."},
+          strength:{name:"Sara K.", text:"He estado luchando con ansiedad últimamente. Por favor oren para que la paz de Dios guarde mi corazón y mi mente."} },
+    fr: { healing:{name:"Grâce M.", text:"Priez s'il vous plaît pour le rétablissement de ma mère après son opération cette semaine. Je fais confiance à Dieu pour une guérison complète."},
+          family:{name:"David O.", text:"Ma famille traverse une période difficile. Je prie pour la paix et l'unité dans notre foyer."},
+          guidance:{name:"Un Croyant", text:"Je fais face à une grande décision concernant ma carrière. Je demande à Dieu une direction claire et de la sagesse."},
+          strength:{name:"Sarah K.", text:"Je lutte contre l'anxiété ces derniers temps. Priez pour que la paix de Dieu garde mon cœur et mon esprit."} },
+    pt: { healing:{name:"Graça M.", text:"Por favor, orem pela recuperação da minha mãe após a cirurgia desta semana. Confiando em Deus por uma cura completa."},
+          family:{name:"David O.", text:"Minha família tem passado por uma temporada difícil. Orando por paz e unidade em nosso lar."},
+          guidance:{name:"Um Crente", text:"Enfrentando uma grande decisão sobre minha carreira. Pedindo a Deus direção clara e sabedoria."},
+          strength:{name:"Sara K.", text:"Tenho lutado com ansiedade ultimamente. Por favor, orem para que a paz de Deus guarde meu coração e minha mente."} },
+    de: { healing:{name:"Grace M.", text:"Bitte betet für die Genesung meiner Mutter nach ihrer Operation diese Woche. Ich vertraue Gott für vollständige Heilung."},
+          family:{name:"David O.", text:"Meine Familie durchlebt gerade eine schwere Zeit. Ich bete für Frieden und Einheit in unserem Zuhause."},
+          guidance:{name:"Ein Gläubiger", text:"Ich stehe vor einer großen Entscheidung bezüglich meiner Karriere. Ich bitte Gott um klare Führung und Weisheit."},
+          strength:{name:"Sarah K.", text:"Ich kämpfe in letzter Zeit mit Angst. Bitte betet, dass Gottes Friede mein Herz und meinen Verstand bewahrt."} }
+  };
+
+  // ============ Icons ============
+  const ICONS = {
+    check: '<svg class="icon" width="14" height="14" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>',
+    checkBig: '<svg class="icon" width="20" height="20" viewBox="0 0 24 24" style="color:var(--paper-soft)"><polyline points="20 6 9 17 4 12"/></svg>',
+    x: '<svg class="icon" width="18" height="18" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+    chevron: '<svg class="icon" width="14" height="14" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>',
+    crown: '<svg class="icon" width="18" height="18" viewBox="0 0 24 24" style="color:var(--paper-soft)"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7Zm3 15h14"/></svg>',
+    loader: '<svg class="icon spin" width="16" height="16" viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg>'
+  };
+
+  // ============ State ============
+  let currentLang = "en";
+  let currentCountry = "US";
+  let pollVotes = { phil:214, josh:156, rom:132, psa:98 };
+  let votedId = null;
+  let membership = "seeker";
+  let modalPlanId = null;
+  let openDevoId = null;
+  let prayerCounts = { ...PRAYER_SEED_COUNTS };
+  let prayedIds = new Set();
+  let userPrayers = []; // { id, name, text, count }
+  let userPrayerSeq = 1;
+
+  function t(key) { return UI[currentLang][key]; }
+
+  // ============ Country picker ============
+  const countrySelect = document.getElementById("countrySelect");
+  countrySelect.innerHTML = COUNTRIES.map(c => `<option value="${c.code}">${c.flag} ${c.name}</option>`).join("");
+  countrySelect.value = currentCountry;
+  countrySelect.addEventListener("change", () => {
+    currentCountry = countrySelect.value;
+    const country = COUNTRIES.find(c => c.code === currentCountry);
+    setLanguage(country.lang);
+  });
+
+  function setLanguage(lang) {
+    currentLang = lang;
+    closeModal();
+    renderStaticText();
+    renderDevotionals();
+    renderPoll();
+    renderPlans();
+    renderPrayerWall();
+    loadInitialVerse();
+  }
+
+  // ============ Static text ============
+  function renderStaticText() {
+    document.getElementById("taglineText").textContent = t("tagline");
+    document.getElementById("countryLabel").textContent = t("countryLabel");
+    document.getElementById("navHome").textContent = t("navHome");
+    document.getElementById("navDevo").textContent = t("navDevo");
+    document.getElementById("navPoll").textContent = t("navPoll");
+    document.getElementById("navPlus").textContent = t("navPlus");
+    document.getElementById("navPray").textContent = t("navPray");
+    document.getElementById("verseOfDayLabel").textContent = t("verseOfDay");
+    document.getElementById("devoHeading").textContent = t("devotionalsHeading");
+    document.getElementById("pollHeading").textContent = t("pollHeading");
+    document.getElementById("pollSub").textContent = t("pollSub");
+    document.getElementById("plusHeading").textContent = t("plusHeading");
+    document.getElementById("plusSub").textContent = t("plusSub");
+    document.getElementById("footerText").textContent = t("footerText");
+    document.getElementById("prayerHeading").textContent = t("prayerHeading");
+    document.getElementById("prayerSub").textContent = t("prayerSub");
+    document.getElementById("prayerName").placeholder = t("namePlaceholder");
+    document.getElementById("prayerText").placeholder = t("requestPlaceholder");
+    document.getElementById("prayerSubmit").textContent = t("submitRequest");
+    document.documentElement.lang = currentLang;
+  }
+
+  // ============ Verse of the day ============
+  async function fetchEnglishVerse(ref) {
+    const iconEl = document.getElementById("shuffleIcon");
+    iconEl.classList.add("spin");
+    document.getElementById("verseText").textContent = "…";
+    try {
+      const res = await fetch(`https://bible-api.com/${encodeURIComponent(ref)}?translation=kjv`);
+      if (!res.ok) throw new Error("network");
+      const data = await res.json();
+      if (!data || !data.text) throw new Error("empty");
+      showVerse({ ref: data.reference, text: data.text.trim().replace(/\s+/g, " ") }, true);
+    } catch (e) {
+      showVerse(JOHN_316.en, false);
+    } finally {
+      iconEl.classList.remove("spin");
+    }
+  }
+
+  function showVerse(entry, live) {
+    document.getElementById("verseText").textContent = entry.text;
+    document.getElementById("verseRef").textContent = entry.ref;
+    document.getElementById("verseSource").textContent = live ? t("liveSource") : t("offlineSource");
+  }
+
+  function loadInitialVerse() {
+    const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+    if (currentLang === "en") {
+      fetchEnglishVerse(DAILY_VERSE_REFS_EN[dayOfYear % DAILY_VERSE_REFS_EN.length]);
+    } else {
+      const list = localDailyList(currentLang);
+      showVerse(list[dayOfYear % list.length], false);
+    }
+  }
+
+  document.getElementById("shuffleBtn").addEventListener("click", () => {
+    if (currentLang === "en") {
+      const ref = DAILY_VERSE_REFS_EN[Math.floor(Math.random() * DAILY_VERSE_REFS_EN.length)];
+      fetchEnglishVerse(ref);
+    } else {
+      const list = localDailyList(currentLang);
+      showVerse(list[Math.floor(Math.random() * list.length)], false);
+    }
+  });
+
+  // ============ Devotionals ============
+  function renderDevotionals() {
+    const grid = document.getElementById("devoGrid");
+    const data = DEVO_I18N[currentLang];
+    grid.innerHTML = DEVO_ORDER.map(id => {
+      const post = data[id];
+      const isOpen = openDevoId === id;
+      return `
+      <div class="paper-card devo-card" style="border-top-color: ${DEVO_ACCENT[id]}">
+        <span class="ui devo-meta">${post.date.toUpperCase()} · ${post.verseRef}</span>
+        <h3 class="display devo-title">${post.title}</h3>
+        <p class="devo-body" id="body-${id}">${isOpen ? post.body : post.excerpt}</p>
+        <button class="ui devo-toggle ${isOpen ? "open" : ""}" data-id="${id}">
+          <span class="toggle-label">${isOpen ? t("showLess") : t("readDevotional")}</span>${ICONS.chevron}
+        </button>
+      </div>`;
+    }).join("");
+
+    grid.querySelectorAll(".devo-toggle").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.id;
+        openDevoId = openDevoId === id ? null : id;
+        renderDevotionals();
+      });
+    });
+  }
+
+  // ============ Poll ============
+  const POLL_ORDER = ["phil","josh","rom","psa"];
+
+  function renderPoll() {
+    const texts = POLL_TEXT_I18N[currentLang];
+    const totalVotes = POLL_ORDER.reduce((s, id) => s + pollVotes[id], 0);
+    const list = document.getElementById("pollList");
+    list.innerHTML = POLL_ORDER.map(id => {
+      const v = texts[id];
+      const pct = totalVotes ? Math.round((pollVotes[id] / totalVotes) * 100) : 0;
+      const isChoice = votedId === id;
+      return `
+        <div class="verse-choice ${votedId ? "voted-disabled" : ""} ${isChoice ? "chosen" : ""}" data-id="${id}">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; gap:10px;">
+            <span class="display" style="font-weight:600; font-size:1.05rem;">
+              ${v.ref} ${isChoice ? `<span style="display:inline-flex; vertical-align:middle; margin-left:4px; color:var(--oxblood);">${ICONS.check}</span>` : ""}
+            </span>
+            ${votedId ? `<span class="ui" style="font-size:12px; font-weight:700; color:var(--oxblood);">${pct}%</span>` : ""}
+          </div>
+          <p style="font-size:13.5px; color:rgba(42,33,24,0.75); margin:4px 0 8px; line-height:1.5;">"${v.text}"</p>
+          ${votedId ? `<div class="poll-bar-track"><div class="poll-bar-fill" style="width:${pct}%"></div></div>` : ""}
+        </div>`;
+    }).join("");
+
+    document.getElementById("pollFooter").textContent =
+      `${totalVotes.toLocaleString()} ${t("votersSuffix")}` + (votedId ? t("pollVoted") : t("pollTap"));
+
+    list.querySelectorAll(".verse-choice").forEach(el => {
+      el.addEventListener("click", () => castVote(el.dataset.id));
+    });
+  }
+
+  function castVote(id) {
+    if (votedId) return;
+    votedId = id;
+    pollVotes[id] += 1;
+    renderPoll();
+  }
+
+  // ============ Plans ============
+  function renderPlans() {
+    const grid = document.getElementById("plansGrid");
+    const data = PLAN_I18N[currentLang];
+    grid.innerHTML = PLAN_META.map(meta => {
+      const plan = data[meta.id];
+      const isCurrent = membership === meta.id;
+      const priceDisplay = meta.id === "seeker" ? t("freeLabel") : meta.price;
+      const featuresHtml = plan.features.map(f => `
+        <li class="ui" style="font-size:13px; display:flex; gap:8px; align-items:flex-start; color:rgba(237,230,211,0.85);">
+          <span style="color:var(--sage); margin-top:2px; flex-shrink:0;">${ICONS.check}</span>${f}
+        </li>`).join("");
+      const buttonHtml = meta.id === "seeker"
+        ? `<button disabled class="ui btn-ghost-dark" style="padding:10px 0; border-radius:6px; font-size:13px;">${isCurrent ? t("currentPlan") : t("included")}</button>`
+        : `<button class="ui btn-primary plan-btn" data-id="${meta.id}" ${isCurrent ? "disabled" : ""} style="padding:10px 0; border-radius:6px; font-size:13px;">${isCurrent ? t("yourCurrentPlan") : `${t("getPrefix")} ${plan.name}`}</button>`;
+
+      return `
+        <div class="plan-card ${meta.accent ? "accent" : ""}">
+          ${meta.accent ? `<span class="ui" style="font-size:10px; font-weight:700; letter-spacing:0.08em; color:var(--gold-light); margin-bottom:8px;">${t("mostPopular")}</span>` : ""}
+          <h3 class="display" style="font-size:1.3rem; font-weight:600; margin:0;">${plan.name}</h3>
+          <p class="ui" style="font-size:12.5px; color:rgba(237,230,211,0.55); margin:4px 0 14px;">${plan.tagline}</p>
+          <div style="display:flex; align-items:baseline; gap:4px; margin-bottom:16px;">
+            <span class="display" style="font-size:1.9rem; font-weight:600; color:var(--gold-light);">${priceDisplay}</span>
+            <span class="ui" style="font-size:12px; color:rgba(237,230,211,0.5);">${meta.period}</span>
+          </div>
+          <ul style="list-style:none; padding:0; margin:0 0 20px; display:flex; flex-direction:column; gap:8px; flex-grow:1;">${featuresHtml}</ul>
+          ${buttonHtml}
+        </div>`;
+    }).join("");
+
+    grid.querySelectorAll(".plan-btn").forEach(btn => {
+      btn.addEventListener("click", () => openCheckout(btn.dataset.id));
+    });
+  }
+
+  // ============ Prayer wall ============
+  function escapeHtml(str) {
+    const div = document.createElement("div");
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  function renderPrayerWall() {
+    const seedData = PRAYER_SEED_I18N[currentLang];
+    const wall = document.getElementById("prayerWall");
+
+    const userCards = userPrayers.map(p => {
+      const isPrayed = prayedIds.has(p.id);
+      const count = prayerCounts[p.id];
+      return `
+        <div class="paper-card prayer-card">
+          <span class="p-name">${escapeHtml(p.name)}</span><span class="p-new">${t("newBadge")}</span>
+          <p class="p-text">${escapeHtml(p.text)}</p>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <button class="pray-btn ${isPrayed ? "prayed" : ""}" data-id="${p.id}">${isPrayed ? t("prayedButton") : t("prayButton")}</button>
+            <span class="ui" style="font-size:12px; color:rgba(42,33,24,0.5);">${count} ${t("prayCountSuffix")}</span>
+          </div>
+        </div>`;
+    }).join("");
+
+    const seedCards = PRAYER_SEED_ORDER.map(id => {
+      const p = seedData[id];
+      const isPrayed = prayedIds.has(id);
+      const count = prayerCounts[id];
+      return `
+        <div class="paper-card prayer-card">
+          <span class="p-name">${escapeHtml(p.name)}</span>
+          <p class="p-text">${escapeHtml(p.text)}</p>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <button class="pray-btn ${isPrayed ? "prayed" : ""}" data-id="${id}">${isPrayed ? t("prayedButton") : t("prayButton")}</button>
+            <span class="ui" style="font-size:12px; color:rgba(42,33,24,0.5);">${count} ${t("prayCountSuffix")}</span>
+          </div>
+        </div>`;
+    }).join("");
+
+    wall.innerHTML = userCards + seedCards;
+
+    wall.querySelectorAll(".pray-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.id;
+        if (prayedIds.has(id)) return;
+        prayedIds.add(id);
+        prayerCounts[id] = (prayerCounts[id] || 0) + 1;
+        renderPrayerWall();
+      });
+    });
+  }
+
+  document.getElementById("prayerSubmit").addEventListener("click", () => {
+    const nameInput = document.getElementById("prayerName");
+    const textInput = document.getElementById("prayerText");
+    const text = textInput.value.trim();
+    if (!text) { textInput.focus(); return; }
+    const name = nameInput.value.trim() || t("anonymousLabel");
+    const id = `user-${userPrayerSeq++}`;
+    userPrayers.unshift({ id, name, text });
+    prayerCounts[id] = 1;
+    prayedIds.add(id);
+    nameInput.value = "";
+    textInput.value = "";
+    renderPrayerWall();
+  });
+
+  // ============ Checkout modal ============
+  const backdrop = document.getElementById("modalBackdrop");
+  const modalCard = document.getElementById("modalCard");
+
+  function openCheckout(planId) {
+    modalPlanId = planId;
+    renderModal("idle");
+    backdrop.classList.add("open");
+  }
+
+  function closeModal() {
+    backdrop.classList.remove("open");
+    modalPlanId = null;
+  }
+
+  function renderModal(status) {
+    if (!modalPlanId) return;
+    const meta = PLAN_META.find(p => p.id === modalPlanId);
+    const plan = PLAN_I18N[currentLang][modalPlanId];
+    const priceDisplay = meta.price;
+
+    if (status === "success") {
+      modalCard.innerHTML = `
+        <div style="text-align:center; padding:10px 0;">
+          <div class="seal success" style="margin:0 auto 14px;">${ICONS.checkBig}</div>
+          <h3 class="display" style="font-size:1.3rem; font-weight:600; margin:0 0 6px;">${t("welcomePrefix")} ${plan.name} ${t("welcomeSuffix")}</h3>
+          <p class="ui" style="font-size:12.5px; color:rgba(42,33,24,0.65); margin-bottom:18px;">${t("welcomeSub")}</p>
+          <button class="ui btn-primary" id="modalCloseSuccess" style="padding:10px 24px; border-radius:6px; font-size:13px;">${t("continueReading")}</button>
+        </div>`;
+      document.getElementById("modalCloseSuccess").addEventListener("click", closeModal);
+      return;
+    }
+
+    modalCard.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+        <div style="display:flex; gap:12px; align-items:center;">
+          <div class="seal">${ICONS.crown}</div>
+          <div>
+            <h3 class="display" style="margin:0; font-size:1.25rem; font-weight:600;">${plan.name}</h3>
+            <span class="ui" style="font-size:12px; color:rgba(42,33,24,0.6);">${priceDisplay}${meta.period}</span>
+          </div>
+        </div>
+        <button class="ui" id="modalCloseX" style="background:none; border:none; cursor:pointer; color:var(--ink);">${ICONS.x}</button>
+      </div>
+      <div class="gold-rule" style="margin:16px 0;"></div>
+      <p class="ui" style="font-size:12.5px; color:rgba(42,33,24,0.65); line-height:1.6;">${t("modalDemoNote")}</p>
+      <button class="ui btn-primary" id="modalConfirm" ${status === "processing" ? "disabled" : ""}
+        style="width:100%; padding:12px 0; border-radius:6px; font-size:14px; margin-top:18px; display:flex; align-items:center; justify-content:center; gap:8px;">
+        ${status === "processing" ? `${ICONS.loader} ${t("processing")}` : `${t("confirm")} ${priceDisplay}${meta.period}`}
+      </button>`;
+    document.getElementById("modalCloseX").addEventListener("click", closeModal);
+    document.getElementById("modalConfirm").addEventListener("click", () => {
+      renderModal("processing");
+      setTimeout(() => {
+        membership = modalPlanId;
+        renderModal("success");
+        renderPlans();
+      }, 1100);
+    });
+  }
+
+  backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeModal(); });
+
+  // ============ Nav scrolling ============
+  document.querySelectorAll(".ribbon-tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      const targetId = tab.dataset.target;
+      document.getElementById(targetId).scrollIntoView({ behavior: "smooth", block: "start" });
+      document.querySelectorAll(".ribbon-label").forEach(l => l.classList.remove("active"));
+      tab.querySelector(".ribbon-label").classList.add("active");
+    });
+  });
+
+  // ============ Init ============
+  renderStaticText();
+  renderDevotionals();
+  renderPoll();
+  renderPlans();
+  renderPrayerWall();
+  loadInitialVerse();
+</script>
+</body>
+</html>
